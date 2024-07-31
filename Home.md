@@ -8,7 +8,7 @@ A standalone API allowing communication with Imeon Energy inverters.
 
 ### Examples
 ```python
-from inverter_api import Inverter
+from inverter_api.inverter import Inverter
 import asyncio
 import json
 
@@ -24,7 +24,7 @@ asyncio.run(_test())
 ```
 
 ```python
-from inverter_api import Client
+from inverter_api.client import Client
 import asyncio
 import json
 
