@@ -44,7 +44,7 @@ supervision&nbsp;tools&nbsp;(such&nbsp;as&nbsp;Home&nbsp;Assistant).<br>
 
 <dl><dt>async <a name="Inverter-login"><strong>login</strong></a>(self, username: str, password: str)</dt><dd><span class="code">Request&nbsp;client&nbsp;login.&nbsp;See&nbsp;Client&nbsp;documentation&nbsp;for&nbsp;more&nbsp;details.</span></dd></dl>
 
-<dl><dt>async <a name="Inverter-update"><strong>update</strong></a>(self)</dt><dd><span class="code">Request&nbsp;a&nbsp;data&nbsp;update&nbsp;from&nbsp;the&nbsp;Client.&nbsp;Replaces&nbsp;older&nbsp;data,&nbsp;but&nbsp;doesn't&nbsp;affect&nbsp;"one-time"&nbsp;data.</span></dd></dl>
+<dl><dt>async <a name="Inverter-update"><strong>update</strong></a>(self)</dt><dd><span class="code">Request&nbsp;a&nbsp;data&nbsp;update&nbsp;from&nbsp;the&nbsp;Client.&nbsp;Replaces&nbsp;older&nbsp;data,<br>but&nbsp;doesn't&nbsp;affect&nbsp;"one-time"&nbsp;data.</span></dd></dl>
 
 <hr>
 Readonly properties defined here:<br>
