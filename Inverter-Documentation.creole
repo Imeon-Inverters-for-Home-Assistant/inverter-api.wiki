@@ -9,7 +9,7 @@ class Inverter(builtins.object)
     Client data organised as a class storing the collected data, with methods allowing periodical updates. Meant for use in supervision tools (such as Home Assistant).
 
     **Note:** For manual access, here's the storage structure:
-    {{{
+{{{
     self._storage = {
             "battery" : {},
             "grid": {},
@@ -23,7 +23,7 @@ class Inverter(builtins.object)
             "inverter": {},
             "timeline": [{}]
         }
-    }}}
+}}}
 
 == Initialization ==
 
