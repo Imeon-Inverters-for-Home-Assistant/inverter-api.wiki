@@ -1,0 +1,187 @@
+= Client Class =
+
+== Overview ==
+
+{{{
+class Client(builtins.object)
+}}}
+
+Client to connect securely to the inverter and request data through POST/GET requests.
+
+== Initialization ==
+
+{{{
+def __init__(self, ip: str)
+}}}
+
+    Initialize the Client object. See **help(type(self))** for accurate signature.
+
+== Methods ==
+
+=== Context Management ===
+
+{{{
+async def __aenter__(self)
+}}}
+
+    Async context manager method.
+
+{{{
+async def __aexit__(self, exc_t, exc_v, exc_tb)
+}}}
+
+    Async context manager method.
+
+{{{
+def __enter__(self)
+}}}
+
+    Sync context manager method.
+
+{{{
+def __exit__(self, type, value, traceback)
+}}}
+
+    Sync context manager method.
+
+=== Connection Management ===
+
+{{{
+async def __adel__(self) -> None
+}}}
+
+    Close client connection when this object is destroyed (async).
+
+{{{
+def __del__(self) -> None
+}}}
+
+    Close client connection when this object is destroyed.
+
+{{{
+async def close_session(self) -> None
+}}}
+
+    Close the current aiohttp session.
+
+{{{
+async def get_session(self) -> aiohttp.client.ClientSession | None
+}}}
+
+    Get the currently saved session.
+
+{{{
+def get_session_cookies(self) -> Dict[Any, NoneType]
+}}}
+
+    Get the authentication cookies for this session.
+
+{{{
+async def init_session(self, timeout: int = 10) -> None
+}}}
+
+    Initialize the aiohttp session if needed.
+
+{{{
+async def keep_session_alive(self) -> None
+}}}
+
+    Keep an aiohttp session alive and pass down cookies through sessions.
+
+=== Request Building and Execution ===
+
+{{{
+def build_request(self, *, method: Literal['POST', 'GET'] = 'GET', url: str, data: str | aiohttp.formdata.FormData, timeout: float = 10) -> Callable
+}}}
+
+    Decorate async requests with automatic timeout and error handling.
+
+{{{
+async def task(self, func: Callable, url: str, data: str) -> typing.Any | None
+}}}
+
+    Bottleneck the amount of requests sent out, in speed and volume.
+
+=== Data Retrieval ===
+
+{{{
+async def get_data_instant(self, info_type: str = 'data', timeout: int = 10) -> Union[Dict[str, Any], Any, NoneType]
+}}}
+
+    Gather instant data from IMEON API using GET HTTP protocol.
+
+    **Note:** This gathers a large amount of instant data at once, it is advised to only use this when you need all the collected data quickly.
+
+{{{
+async def get_data_manager(self, timeout: int = 10) -> Optional[Dict[str, float]]
+}}}
+
+    Gather relay and state data from IMEON API using GET HTTP protocol.
+
+{{{
+async def get_data_monitoring(self, time='hour', timeout: int = 10) -> Optional[Dict[str, float]]
+}}}
+
+    Gather monitoring data from IMEON API using GET HTTP protocol.
+
+    **Note:** This is mostly meant to be used for a supervision screen, so using time intervals longer than hours is recommended for more sensible data collection.
+
+{{{
+async def get_data_onetime(self) -> Dict[str, float]
+}}}
+
+    Gather one-time data from IMEON API using GET HTTP protocol.
+
+{{{
+async def get_data_timed(self, time: str = 'minute', timeout: int = 10) -> Optional[Dict[str, float]]
+}}}
+
+    Gather minute data from IMEON API using GET HTTP protocol.
+
+    **Note:** This call is quite slow even without rate limiting, use get_data_instant() if you're interested in collecting a lot of data at once.
+
+{{{
+async def get_data_timeline(self) -> List[Dict[str, NoneType]]
+}}}
+
+    Gather timeline data from IMEON API using GET HTTP protocol.
+
+=== Authentication and Data Setting ===
+
+{{{
+async def login(self, username: str, password: str, timeout: int = 10, check: bool = False) -> Optional[Dict[str, Any]]
+}}}
+
+    Connect to IMEON API using POST HTTP protocol.
+
+{{{
+async def set_from_dict(self, inputs: dict, perform_save: bool = False, timeout: int = 20) -> bool | None
+}}}
+
+    Send data changes to IMEON API using HTTP POST.
+
+    "inputs" can contain the following fields:
+    * inverter_mode   : <str> (smg | bup | ong | ofg) 
+    * mppt            : [<int>, <int>]
+    * feed_in         : <bool>
+    * injection_power : <int>
+    * lcd_time        : <int>
+    * date            : <str> (yyyy/mm/ddhh:mm)
+    * night_discharge : <bool>
+    * grid_charge     : <bool>
+    * relay_active    : <bool>
+    * ac_output_active: <bool>
+
+== Class Attributes ==
+
+* BOTTLENECK = True
+* BOTTLENECK_RATE = 1.2
+* BOTTLENECK_SIZE = 1
+* DEPRECATED_API = False
+* TIMEOUT = 10
+* TIMEOUT_POST = 20
+
+== Data Descriptors ==
+
+* __dict__: dictionary for instance variables (if defined)
+* __weakref__: list of weak references to the object (if defined)
