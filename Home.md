@@ -1,12 +1,12 @@
-## Imeon Inverter Standalone API Wiki
+# Imeon Inverter Standalone API Wiki
 
 A standalone API allowing communication with Imeon Energy inverters.
 
-### Pages
+## Pages
 * [Client Documentation](https://github.com/Imeon-Inverters-for-Home-Assistant/inverter-api/wiki/Client-Documentation)
 * [Inverter Documentation](https://github.com/Imeon-Inverters-for-Home-Assistant/inverter-api/wiki/Inverter-Documentation)
 
-### Examples
+## Examples
 ```python
 from imeon_inverter_api.inverter import Inverter
 import asyncio
