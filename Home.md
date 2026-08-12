@@ -10,38 +10,49 @@ A standalone API allowing communication with Imeon Energy inverters.
 ```python
 from imeon_inverter_api.inverter import Inverter
 import asyncio
+import aiohttp
 import json
 
 # Test inverter
 async def _test():
-    i = Inverter("192.168.200.110")
-    await i.login("user@local", "password")
-    await i.update()
-    print(json.dumps(i._storage, indent=2, sort_keys=True))
-    print(i.battery)
+    async with aiohttp.ClientSession() as session:
+        i = Inverter("192.168.200.195", session)
+        login_status = await i.login("user@local", "password")
+        if login_status:
+            await i.update()
+            print(json.dumps(i._storage, indent=2, sort_keys=True))
+            print(i.battery)
+        else:
+            print("failed login")
 
 asyncio.run(_test())
+
 ```
 
 ```python
 from imeon_inverter_api.client import Client
 import asyncio
 import json
-
+import aiohttp
 # Display hourly data as a dict
 async def dataset_test() -> dict:
+    data = {}
+    async with aiohttp.ClientSession() as session:
+        # Create a client for the address of the inverter
+        cli = Client("192.168.200.195", session)
+        # Async authentification
+        login_status = await cli.login('user@local', 'password')
+        # Check authentification status
+        if login_status and login_status.get('accessGranted') is True:
+            # Fetch hourly data from the inverter
+            data = await cli.get_data_timed('hour')
+            # Format the dict and print it
+            print(json.dumps(data, indent=2, sort_keys=True))
+        else:
+            print(f'login failed {login_status}')
+    return data
 
-    # Create a client for the address of the inverter
-    c = Client("192.168.200.110")
+dataset = asyncio.run(dataset_test())
+print(f"Final result: {dataset}")
 
-    # Async authentification
-    await c.login('user@local', 'password')
-
-    # Fetch hourly data from the inverter
-    data = await c.get_data_timed('hour')
-
-    # Format the dict and print it
-    print(json.dumps(data, indent=2, sort_keys=True))
-
-asyncio.run(dataset_test())
 ```
